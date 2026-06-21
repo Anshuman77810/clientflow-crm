@@ -1,0 +1,165 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Lead",
+      "description": "An active business deal or pipeline prospect.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "company": { "type": "string" },
+        "value": { "type": "integer" },
+        "status": { "type": "string", "enum": ["New", "Contacted", "Qualified", "Proposal", "Negotiating", "Won", "Lost"] },
+        "score": { "type": "integer" },
+        "assignedTo": { "type": "string" },
+        "source": { "type": "string" },
+        "notes": { "type": "array" },
+        "createdAt": { "type": "string" },
+        "lastContacted": { "type": "string" },
+        "timeline": { "type": "array" }
+      },
+      "required": ["id", "name", "company", "value", "status", "score", "assignedTo", "source"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "An active corporate customer account.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "company": { "type": "string" },
+        "plan": { "type": "string" },
+        "revenue": { "type": "integer" },
+        "status": { "type": "string" },
+        "healthScore": { "type": "integer" },
+        "segments": { "type": "array" },
+        "lastActive": { "type": "string" },
+        "timeline": { "type": "array" },
+        "purchaseHistory": { "type": "array" }
+      },
+      "required": ["id", "name", "email", "company", "plan", "revenue", "status", "healthScore"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "An actionable item or objective assigned to team members.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High"] },
+        "dueDate": { "type": "string" },
+        "assignedTo": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "category": { "type": "string" }
+      },
+      "required": ["id", "title", "priority", "dueDate", "assignedTo", "completed", "category"]
+    },
+    "Meeting": {
+      "title": "Meeting",
+      "description": "A scheduled event, demo, or pitch on the client flow calendar.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "duration": { "type": "string" },
+        "attendees": { "type": "array" },
+        "platform": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "title", "date", "time", "duration", "attendees"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "A workforce staff member running sales, admin, or support in client flow.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "department": { "type": "string" },
+        "status": { "type": "string" },
+        "avatar": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "role", "department", "status"]
+    },
+    "Integration": {
+      "title": "Integration",
+      "description": "A connected external workspace synchronizer tool.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "connected": { "type": "boolean" },
+        "category": { "type": "string" },
+        "icon": { "type": "string" }
+      },
+      "required": ["id", "name", "description", "connected", "category", "icon"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "An alert, ping, or metric benchmark notification message.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "read": { "type": "boolean" }
+      },
+      "required": ["id", "title", "description", "type", "timestamp", "read"]
+    },
+    "AIChatMessage": {
+      "title": "AIChatMessage",
+      "description": "A single text message record stored in the AI assistant converse stream log.",
+      "type": "object",
+      "properties": {
+        "sender": { "type": "string", "enum": ["user", "ai"] },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["sender", "text", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Active pipeline leads"
+    },
+    "/customers/{customerId}": {
+      "schema": "Customer",
+      "description": "Registered active customers"
+    },
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Assigned team tasks"
+    },
+    "/meetings/{meetingId}": {
+      "schema": "Meeting",
+      "description": "Scheduled team meetings"
+    },
+    "/teamMembers/{memberId}": {
+      "schema": "TeamMember",
+      "description": "Organization staff directory"
+    },
+    "/integrations/{integrationId}": {
+      "schema": "Integration",
+      "description": "Connected third-party tools"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "System and pipeline notification logs"
+    },
+    "/chatLogs/{messageId}": {
+      "schema": "AIChatMessage",
+      "description": "AI conversational history entries"
+    }
+  }
+}

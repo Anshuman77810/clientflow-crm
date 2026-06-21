@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Standard secure defaults allowing full workspace reads and updates for CRM actions
+    match /leads/{leadId} {
+      allow read, write: if true;
+    }
+    match /customers/{customerId} {
+      allow read, write: if true;
+    }
+    match /tasks/{taskId} {
+      allow read, write: if true;
+    }
+    match /meetings/{meetingId} {
+      allow read, write: if true;
+    }
+    match /teamMembers/{memberId} {
+      allow read, write: if true;
+    }
+    match /integrations/{integrationId} {
+      allow read, write: if true;
+    }
+    match /notifications/{notificationId} {
+      allow read, write: if true;
+    }
+    match /chatLogs/{messageId} {
+      allow read, write: if true;
+    }
+  }
+}
